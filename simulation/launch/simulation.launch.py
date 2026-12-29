@@ -47,6 +47,7 @@ def simulation(world: str = 'office', robots: str = 'jiro-2', headless: bool = F
     os.environ['GZ_IP'] = GAZEBO_TRANSPORT_ADDRESS
     bl = BetterLaunch()
     ensure_zenoh_router(bl)
+    include('robot_boot', 'foxglove_bridge.launch.py')
     spawn_topic_bridge(GazeboBridge.clock_bridge(), node_name='clock_bridge')
     bl.include('robot_simulation', 'gz_sim.launch.py', world=world, headless=headless)
     machines = [load_machine(name.strip()) for name in robots.split(',') if name.strip()]
