@@ -1,0 +1,25 @@
+[workspace]
+requires-pixi = ">=0.87.0"
+
+channels = [
+    "https://prefix.dev/robostack-lyrical",
+    "https://prefix.dev/conda-forge",
+    "https://prefix.dev/isaac-forge/lyrical",
+]
+
+platforms = [
+    { subdir = "linux-64", glibc = "2.34" },
+    { subdir = "osx-arm64", macos = "14.0" },
+    { subdir = "linux-aarch64", glibc = "2.38" },
+]
+
+[activation]
+scripts = ["install/setup.sh"]
+
+[activation.env]
+ROS_DOMAIN_ID = "0"
+ROS_SUPER_CLIENT = "True"
+YOLO_AUTOINSTALL = "false"
+RMW_IMPLEMENTATION = "rmw_zenoh_cpp"
+COLCON_DEFAULTS_FILE = "colcon-defaults.yaml"
+BL_TUI_KEYBINDS = "nodes: c-n; loglevel: c-l"
