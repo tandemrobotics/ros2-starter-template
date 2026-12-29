@@ -1,5 +1,6 @@
 build:
   base-paths: &base_paths
+    - machines
     - mech
   event-handlers: ["console_direct+"]
   cmake-args:
