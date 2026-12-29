@@ -122,12 +122,6 @@ class Sensors(StrictRecord):
         return self
 
 
-class GripperServo(StrictRecord):
-    pwm_pin: str | int
-    open_pulse_microseconds: float = Field(gt=0)
-    closed_pulse_microseconds: float = Field(gt=0)
-
-
 class LiftMotor(StrictRecord):
     serial_number: str
     gear_ratio: float = Field(gt=0)
@@ -142,7 +136,6 @@ class Arm(StrictRecord):
     parent: str = 'base_link'
     xyz: list[float] = [0.0, 0.0, 0.0]
     rpy: list[float] = [0.0, 0.0, 0.0]
-    gripper_servo: GripperServo
     lift_motor: LiftMotor | None = None
     _name: str = PrivateAttr('')
 

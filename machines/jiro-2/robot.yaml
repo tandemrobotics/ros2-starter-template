@@ -26,12 +26,8 @@ manipulators:
   arms:
     - model: tsuru
       parent: chassis
-      xyz: [0.3945, 0.0156, 0.1233]
-      rpy: [0.0, 0.0, 0.0]
-      gripper_servo:
-        pwm_pin: 12
-        open_pulse_microseconds: 2500
-        closed_pulse_microseconds: 500
+      xyz: [0.4201, 0.0, 0.0578]
+      rpy: [0.0, 0.0, 1.5708]
       lift_motor:
         serial_number: 9779026C334D
         gear_ratio: 8.0
