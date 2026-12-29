@@ -2,6 +2,7 @@ build:
   base-paths: &base_paths []
   event-handlers: ["console_direct+"]
   cmake-args:
+    - -Wno-unused-cli
     - -DCMAKE_BUILD_TYPE=Release
     - -GNinja
     - -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
