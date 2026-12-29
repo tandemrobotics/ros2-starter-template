@@ -89,6 +89,9 @@
     <origin xyz="0.3875 -0.1080 0" rpy="0 0 0"/>
   </joint>
 
+  <!-- The front wheels stand in for the casters as driven wheels that grip only along their rolling
+       direction, so the robot pivots about the rear axle like the real one. They sit at the rear
+       track because only there does their rolling speed match the rear wheels in a spot turn. -->
   <link name="front_left_wheel_link">
     <inertial><mass value="1"/><inertia ixx="0.005523" ixy="0" ixz="0" iyy="0.005523" iyz="0" izz="0.005523"/></inertial>
     <collision><geometry><sphere radius="0.1175"/></geometry></collision>
@@ -96,7 +99,7 @@
   <joint name="front_left_wheel_joint" type="continuous">
     <parent link="front_left_caster_link"/>
     <child link="front_left_wheel_link"/>
-    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <origin xyz="0 0.1154 0" rpy="0 0 0"/>
     <axis xyz="0 1 0"/>
   </joint>
 
@@ -107,9 +110,21 @@
   <joint name="front_right_wheel_joint" type="continuous">
     <parent link="front_right_caster_link"/>
     <child link="front_right_wheel_link"/>
-    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <origin xyz="0 -0.1154 0" rpy="0 0 0"/>
     <axis xyz="0 1 0"/>
   </joint>
+
+  <!-- fdir1 is in the wheel's own frame, which spins; only the axle direction stays put. -->
+  <gazebo reference="front_left_wheel_link">
+    <mu1>0.0</mu1>
+    <mu2>1.0</mu2>
+    <fdir1>0 1 0</fdir1>
+  </gazebo>
+  <gazebo reference="front_right_wheel_link">
+    <mu1>0.0</mu1>
+    <mu2>1.0</mu2>
+    <fdir1>0 1 0</fdir1>
+  </gazebo>
 
   <link name="camera_0_link"/>
   <joint name="camera_0_link_joint" type="fixed">
