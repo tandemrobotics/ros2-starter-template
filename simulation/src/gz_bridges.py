@@ -76,9 +76,9 @@ def spawn_depth_processing(bl, camera_name):
         })
     bl.node(
         package='robot_simulation',
-        executable='depth_view',
-        name=f'{camera_name}_depth_view',
+        executable='depth_preview',
+        name=f'{camera_name}_depth_preview',
         remaps={
             'depth/image_raw': f'sensors/{camera_name}/depth/image_raw',
-            'depth/image_view': f'sensors/{camera_name}/depth/image_view',
+            'depth/image_raw/compressed': f'sensors/{camera_name}/depth/image_raw/compressed',
         })
