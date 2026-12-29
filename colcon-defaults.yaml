@@ -1,5 +1,6 @@
 build:
-  base-paths: &base_paths []
+  base-paths: &base_paths
+    - mech
   event-handlers: ["console_direct+"]
   cmake-args:
     - -Wno-unused-cli
