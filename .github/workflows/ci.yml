@@ -24,3 +24,6 @@ jobs:
 
       - name: Build
         run: pixi r build
+
+      - name: Test
+        run: pixi r test

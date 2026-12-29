@@ -4,6 +4,7 @@ build:
     - control
     - machines
     - mech
+    - navigation
     - simulation
   event-handlers: ["console_direct+"]
   cmake-args:

@@ -161,6 +161,10 @@ clean = { cmd = "rm -rf build/{{ package }} install/{{ package }} {{ 'log' if no
     { arg = "package", default = "" },
 ] }
 
+test = { cmd = "pytest -c pytest.ini {{ suites }}", args = [
+    { arg = "suites", default = "navigation/test" },
+], env = { PYTEST_DISABLE_PLUGIN_AUTOLOAD = "1" } }
+
 teleop = { cmd = "python boot/launch/teleop_twist_keyboard.launch.py --robot {{ robot }}", args = [
     { arg = "robot", default = "jiro-2" },
 ] }
