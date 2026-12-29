@@ -1,5 +1,6 @@
 build:
   base-paths: &base_paths
+    - control
     - machines
     - mech
   event-handlers: ["console_direct+"]
