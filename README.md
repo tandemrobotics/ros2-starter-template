@@ -26,8 +26,23 @@ Fetch vendored dependencies, apply their patches and install the environment:
 west update; west pa
 ```
 
-Install:
+Install and build:
 
 ```sh
 pixi install
+pixi r build
+```
+
+## Simulation
+
+Launch robot inside world:
+
+```sh
+pixi r sim
+```
+
+Drive it from a second terminal with the keyboard:
+
+```sh
+pixi r teleop
 ```

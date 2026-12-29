@@ -4,6 +4,7 @@ build:
     - control
     - machines
     - mech
+    - simulation
   event-handlers: ["console_direct+"]
   cmake-args:
     - -Wno-unused-cli

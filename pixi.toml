@@ -160,3 +160,12 @@ build = "colcon build"
 clean = { cmd = "rm -rf build/{{ package }} install/{{ package }} {{ 'log' if not package }}", args = [
     { arg = "package", default = "" },
 ] }
+
+teleop = { cmd = "python boot/launch/teleop_twist_keyboard.launch.py --robot {{ robot }}", args = [
+    { arg = "robot", default = "jiro-2" },
+] }
+
+sim = { cmd = "python simulation/launch/simulation.launch.py --world {{ world }} --robots {{ robots }}", args = [
+    { arg = "world", default = "office", choices = ["office"] },
+    { arg = "robots", default = "jiro-2" },
+], depends-on = ["build"] }
