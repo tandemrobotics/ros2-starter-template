@@ -1,10 +1,19 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
 
+  <!-- The CAD export origin sits away from the arm; both meshes are placed so the hex nut on the
+       motor output lands on the lift axis. -->
   <xacro:property name="lift_axis_xyz" value="0 0.0092 0.0115"/>
-  <xacro:property name="boom_mesh_origin_xyz" value="0 -0.0092 -0.0115"/>
-  <xacro:property name="lift_rest_radians" value="-0.2758"/>
-  <xacro:property name="lift_raised_radians" value="${lift_rest_radians + pi / 2}"/>
+  <xacro:property name="mount_mesh_origin_xyz" value="0 0.2817 0.0398"/>
+  <!-- Zero is the boom lying on the ground, where it falls with the motor off and so where the
+       driver starts counting at power-up. The CAD export has it 48.8 degrees higher. -->
+  <xacro:property name="boom_mesh_origin_xyz" value="0 0.1583 0.2236"/>
+  <xacro:property name="boom_mesh_origin_rpy" value="0.8514 0 0"/>
+  <!-- On the ground the boom points 19.7 degrees below horizontal. -->
+  <xacro:property name="lift_raised_radians" value="${pi / 2 + 0.3437}"/>
+  <!-- A boom held exactly on its limit reads as past it from simulation rounding or encoder
+       noise, and ros2_control then flags every held command as out of limits. -->
+  <xacro:property name="lift_limit_margin_radians" value="0.001"/>
 
   <xacro:macro name="tsuru" params="name parent sim_gazebo namespace *origin">
 
@@ -15,7 +24,7 @@
         <inertia ixx="0.0007" ixy="0" ixz="0" iyy="0.0007" iyz="0" izz="0.0007"/>
       </inertial>
       <visual>
-        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <origin xyz="${mount_mesh_origin_xyz}" rpy="0 0 0"/>
         <geometry><mesh filename="package://robot_description/meshes/tsuru/mount.dae"/></geometry>
       </visual>
     </link>
@@ -27,46 +36,43 @@
 
     <link name="${name}_boom_link">
       <inertial>
-        <origin xyz="0.0170 -0.1636 0.1508" rpy="0 0 0"/>
+        <origin xyz="0.0170 -0.2065 -0.0830" rpy="0 0 0"/>
         <mass value="0.5"/>
         <inertia ixx="0.0096" ixy="0" ixz="0" iyy="0.0050" iyz="0" izz="0.0050"/>
       </inertial>
       <visual>
-        <origin xyz="${boom_mesh_origin_xyz}" rpy="0 0 0"/>
+        <origin xyz="${boom_mesh_origin_xyz}" rpy="${boom_mesh_origin_rpy}"/>
         <geometry><mesh filename="package://robot_description/meshes/tsuru/boom.dae"/></geometry>
       </visual>
     </link>
-    <xacro:if value="${sim_gazebo}">
-      <joint name="${name}_lift_joint" type="fixed">
-        <parent link="${name}_mount_link"/>
-        <child link="${name}_boom_link"/>
-        <origin xyz="${lift_axis_xyz}" rpy="${-lift_rest_radians} 0 0"/>
-      </joint>
-    </xacro:if>
-    <xacro:unless value="${sim_gazebo}">
-      <joint name="${name}_lift_joint" type="revolute">
-        <parent link="${name}_mount_link"/>
-        <child link="${name}_boom_link"/>
-        <origin xyz="${lift_axis_xyz}" rpy="0 0 0"/>
-        <axis xyz="-1 0 0"/>
-        <limit lower="${lift_rest_radians}" upper="${lift_raised_radians}" effort="10" velocity="1.0"/>
-      </joint>
+    <joint name="${name}_lift_joint" type="revolute">
+      <parent link="${name}_mount_link"/>
+      <child link="${name}_boom_link"/>
+      <origin xyz="${lift_axis_xyz}" rpy="0 0 0"/>
+      <axis xyz="-1 0 0"/>
+      <limit lower="${-lift_limit_margin_radians}"
+             upper="${lift_raised_radians + lift_limit_margin_radians}" effort="10" velocity="1.0"/>
+    </joint>
 
-      <ros2_control name="${name}_tsuru" type="system">
-        <hardware>
+    <ros2_control name="${name}_tsuru" type="system">
+      <hardware>
+        <xacro:if value="${sim_gazebo}">
+          <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+        </xacro:if>
+        <xacro:unless value="${sim_gazebo}">
           <plugin>topic_based_ros2_control/TopicBasedSystem</plugin>
           <param name="joint_commands_topic">${namespace}/manipulators/${name}/joint_commands</param>
           <param name="joint_states_topic">${namespace}/manipulators/${name}/joint_feedback</param>
           <param name="trigger_joint_command_threshold">-1</param>
-        </hardware>
-        <joint name="${name}_lift_joint">
-          <command_interface name="position"/>
-          <state_interface name="position">
-            <param name="initial_value">${lift_rest_radians}</param>
-          </state_interface>
-        </joint>
-      </ros2_control>
-    </xacro:unless>
+        </xacro:unless>
+      </hardware>
+      <joint name="${name}_lift_joint">
+        <command_interface name="position"/>
+        <state_interface name="position">
+          <param name="initial_value">0.0</param>
+        </state_interface>
+      </joint>
+    </ros2_control>
 
   </xacro:macro>
 

@@ -174,3 +174,8 @@ sim = { cmd = "python simulation/launch/simulation.launch.py --world {{ world }}
 rviz = { cmd = "python simulation/launch/rviz.launch.py --robot {{ robot }}", args = [
     { arg = "robot", default = "jiro-2" },
 ] }
+
+arm = { cmd = "ros2 action send_goal -f /{{ namespace }}/tsuru_lift_controller/follow_joint_trajectory control_msgs/action/FollowJointTrajectory '{trajectory: {joint_names: [arm_0_lift_joint], points: [{positions: [{{ 1.9145 if position == \"raise\" else 0.0 }}], time_from_start: {sec: 3}}]}}'", args = [
+    { arg = "position", choices = ["raise", "lower"] },
+    { arg = "namespace", default = "jiro_2" },
+] }

@@ -4,3 +4,7 @@
     joints: [arm_0_lift_joint]
     command_interfaces: [position]
     state_interfaces: [position]
+    constraints:
+      goal_time: 2.0
+      arm_0_lift_joint:
+        goal: 0.02

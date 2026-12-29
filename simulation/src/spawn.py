@@ -23,6 +23,7 @@ from robot_boot.launch_policy import TF_REMAPS
 from robot_simulation.gz_bridges import spawn_camera_bridges
 
 CONTROL_PARAMETERS_URI = 'package://robot_control/config/control.yaml'
+TSURU_CONTROLLERS = ('tsuru_lift_controller',)
 # Switches wait for Gazebo's first step, which can take longer than the spawner's 5 s default.
 SWITCH_TIMEOUT_SECONDS = '30'
 SERVICE_CALL_TIMEOUT_SECONDS = '60'
@@ -49,6 +50,10 @@ def spawn_robot(bl, machine, world, pose):
     spawn_model(machine.namespace, f'/{machine.namespace}/robot_description', 'topic',
                 spawn_args=get_gazebo_axes_args(**pose))
 
+    has_arms = bool(machine.manipulators.arms)
+    arm_controllers = list(TSURU_CONTROLLERS) if has_arms else []
+    arm_parameter_arguments = [
+        '--param-file', bl.find('robot_control', 'tsuru.yaml')] if has_arms else []
     spawner = None
 
     def shutdown_if_spawner_failed():
@@ -61,9 +66,10 @@ def spawn_robot(bl, machine, world, pose):
         package='controller_manager',
         executable='spawner',
         name='controller_spawner',
-        cmd_args=['joint_state_broadcaster', 'diff_drive_controller',
+        cmd_args=['joint_state_broadcaster', 'diff_drive_controller', *arm_controllers,
                   '--param-file', control_parameters_file,
                   '--param-file', drivetrain_parameters_file,
+                  *arm_parameter_arguments,
                   '--controller-manager-timeout', CONTROLLER_MANAGER_TIMEOUT_SECONDS,
                   '--switch-timeout', SWITCH_TIMEOUT_SECONDS,
                   '--service-call-timeout', SERVICE_CALL_TIMEOUT_SECONDS,

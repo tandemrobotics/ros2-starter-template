@@ -57,7 +57,12 @@ Drive it from a second terminal with the keyboard:
 pixi r teleop
 ```
 
-`t` and `b` raise and lower the arm.
+Raise and lower the arm:
+
+```sh
+pixi r arm raise
+pixi r arm lower
+```
 
 ## Visualization
 
