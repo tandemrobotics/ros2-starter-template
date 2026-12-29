@@ -21,3 +21,6 @@ jobs:
 
       - name: Install
         run: pixi install --locked
+
+      - name: Build
+        run: pixi r build
