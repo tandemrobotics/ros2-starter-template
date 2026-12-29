@@ -1,0 +1,13 @@
+build:
+  base-paths: &base_paths []
+  event-handlers: ["console_direct+"]
+  cmake-args:
+    - -DCMAKE_BUILD_TYPE=Release
+    - -GNinja
+    - -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+    - -DCMAKE_C_COMPILER_LAUNCHER=ccache
+    - -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+list:
+  base-paths: *base_paths
+test:
+  event-handlers: ["console_direct+"]
