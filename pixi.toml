@@ -153,3 +153,7 @@ trimesh = "*"
 
 [target.osx-arm64.activation.env]
 LDFLAGS = "-Wl,-dead_strip_dylibs"
+
+[tasks]
+build = "colcon build"
+
