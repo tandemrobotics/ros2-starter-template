@@ -1,0 +1,11 @@
+[manifest]
+path = .
+file = west.yml
+
+[alias]
+pc = patch -l patches.yml -b patches clean
+pa = patch -l patches.yml -b patches apply
+
+[zephyr]
+base = vendor/zephyr
+

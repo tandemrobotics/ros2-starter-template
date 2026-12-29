@@ -1,0 +1,31 @@
+manifest:
+    remotes:
+        - name: zephyrproject
+          url-base: https://github.com/zephyrproject-rtos
+
+    projects:
+        - name: zephyr
+          remote: zephyrproject
+          revision: c0bba90c366 # 2026-08-19
+          path: vendor/zephyr
+          west-commands: scripts/west-commands.yml
+
+        - name: better_launch
+          revision: b660975cd6524e9d497dbe9be5d4f6eed91bcb20 # devel 2026-11-26
+          path: vendor/better_launch
+          url: https://github.com/dfki-ric/better_launch
+
+        - name: zed-ros2-wrapper
+          revision: 37ec24d3fa43f19f248fa8212ac5fd7f0f85ded9 # master 2026-11-20
+          path: vendor/zed-ros2-wrapper
+          url: https://github.com/stereolabs/zed-ros2-wrapper
+
+        - name: zed-ros2-interfaces
+          revision: 8f86e35268881258cd3df98ab67afd2da5478e4d # master 2026-11-07
+          path: vendor/zed-ros2-interfaces
+          url: https://github.com/stereolabs/zed-ros2-interfaces
+
+        - name: nmea_navsat_driver
+          revision: 0ffe0aa764d60395437ab232ba913bdbe0c73f8a # ros2 2026-10-18
+          path: vendor/nmea_navsat_driver
+          url: https://github.com/ros-drivers/nmea_navsat_driver
