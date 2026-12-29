@@ -61,7 +61,13 @@ pixi r teleop
 
 ## Visualization
 
-With the simulation running, open [app.tandemrobotics.ca](https://app.tandemrobotics.ca) and choose **Open connection**:
+With the simulation running, view the robot, its camera and depth point cloud locally in RViz:
+
+```sh
+pixi r rviz
+```
+
+Or open [app.tandemrobotics.ca](https://app.tandemrobotics.ca) and choose **Open connection**:
 
 ![Open connection](assets/screenshots/app-open-connection.png)
 

@@ -173,3 +173,7 @@ sim = { cmd = "python simulation/launch/simulation.launch.py --world {{ world }}
     { arg = "world", default = "office", choices = ["office"] },
     { arg = "robots", default = "jiro-2" },
 ], depends-on = ["build"] }
+
+rviz = { cmd = "python simulation/launch/rviz.launch.py --robot {{ robot }}", args = [
+    { arg = "robot", default = "jiro-2" },
+] }
