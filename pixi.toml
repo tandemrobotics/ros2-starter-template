@@ -17,6 +17,7 @@ platforms = [
 scripts = ["install/setup.sh"]
 
 [activation.env]
+ROS_HOME = "$PIXI_PROJECT_ROOT/.ros"
 ROS_DOMAIN_ID = "0"
 ROS_SUPER_CLIENT = "True"
 YOLO_AUTOINSTALL = "false"
