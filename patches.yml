@@ -1,0 +1,24 @@
+patches:
+    - path: better-launch.patch
+      sha256sum: de9bafa8984eff885add5b722d18a56331694a5d01e923c93765e659d4457534
+      module: vendor/better_launch
+      author: Mumtahin Farabi
+      email: mfarabi619@gmail.com
+      date: 2026-12-09
+      upstreamable: true
+      comments: |
+          processes.py: catch psutil AccessDenied/NoSuchProcess when scanning
+          processes (macOS pid 1); prctl only on Linux; setpriority only when
+          a niceness is requested (raising priority fails under a niced parent).
+          node.py: niceness rlimit check only on Linux (RLIMIT_NICE is
+          Linux-only); respawn re-activates lifecycle nodes.
+
+    - path: nmea-navsat-driver.patch
+      sha256sum: a5bbe615d52da2d8e430bf120aba3cf8cb178fe07cffb16695d825014848c585
+      module: vendor/nmea_navsat_driver
+      author: Mumtahin Farabi
+      email: mfarabi619@gmail.com
+      date: 2026-11-11
+      upstreamable: true
+      comments: |
+          Logger .warn() -> .warning(); rclpy on lyrical dropped the alias.
